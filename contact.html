@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Contact Us - Ambazon Store</title>
+</head>
+<body>
+  <header class="contact-header">
+    <a class="logo" href="index.html">Ambazon</a>
+    <!--a class="contact-back" href="index.html">Kembali ke toko</a>-->
+  </header>
+  <main class="contact-page">
+    <section class="contact-card" aria-labelledby="contactTitle">
+      <h1 id="contactTitle">Contact Us</h1>
+      <p class="contact-intro">Ada pertanyaan? Isi formulir di bawah ini untuk menghubungi kami.</p>
+      <div class="contact-details">
+        <p>Telepon: <span>085643317851</span></p>
+        <p>Email: <a href="wanzwibuh@gmail.com">wanzwibuh@gmail.com</a></p>
+      </div>
+      <form id="contactForm" class="contact-form">
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" required>
+
+        <label for="email">Email Anda</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="subjek">Subjek</label>
+        <input id="subjek" name="subjek" type="text" required>
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="6" required></textarea>
+
+        <button type="submit">Kirim pesan</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const body = [
+        "Nama: " + formData.get("nama"),
+        "Email: " + formData.get("email"),
+        "",
+        "Pesan:",
+        formData.get("pesan")
+      ].join("\n");
+      const subject = encodeURIComponent(formData.get("subjek"));
+      window.location.href = "wanzwibuh@gmail.com.com?subject=" + subject + "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
